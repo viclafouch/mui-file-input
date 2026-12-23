@@ -1,16 +1,17 @@
 import React from 'react'
 import axe from 'axe-core'
-import { describe, test } from 'vitest'
+import { describe, it } from 'vitest'
 import { render } from '@testing-library/react'
 import { MuiFileInput } from './index'
-import '@testing-library/jest-dom/vitest'
 
 describe('components/MuiFileInput', () => {
-  test('should not crash', () => {
-    render(<MuiFileInput />)
+  it('should not crash', () => {
+    expect(() => {
+      return render(<MuiFileInput />)
+    }).not.toThrow()
   })
 
-  test('should apply slotProps.htmlInput props to the native input', () => {
+  it('should apply slotProps.htmlInput props to the native input', () => {
     const screen = render(
       <MuiFileInput
         label="Upload"
@@ -25,7 +26,7 @@ describe('components/MuiFileInput', () => {
     expect(input).toHaveAttribute('accept', '.xlsx')
   })
 
-  test('should meet accessibility standard WCAG 2.2AAA', async () => {
+  it('should meet accessibility standard WCAG 2.2AAA', async () => {
     const { container } = render(<MuiFileInput label="test label" />)
     const results = await axe.run(container, {
       runOnly: {
@@ -43,6 +44,6 @@ describe('components/MuiFileInput', () => {
         ]
       }
     })
-    expect(results.violations.length).toBe(0)
+    expect(results.violations).toHaveLength(0)
   })
 })

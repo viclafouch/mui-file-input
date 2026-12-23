@@ -1,20 +1,21 @@
 import React from 'react'
-import Styled from './Input.styled'
+import { Filename, Label } from './input.styled'
 
-type InputInternalProps = React.ComponentProps<'input'> & {
+type InputProps = React.ComponentProps<'input'> & {
   text: string | { filename: string; extension: string }
   isPlaceholder: boolean
+  ref?: React.Ref<HTMLInputElement>
 }
 
-const Input = ({
+export const Input = ({
   text,
   isPlaceholder,
   placeholder,
   ref,
   ...restInputProps
-}: InputInternalProps & { ref?: React.Ref<HTMLInputElement> }) => {
+}: InputProps) => {
   return (
-    <Styled.Label>
+    <Label>
       <input {...restInputProps} ref={ref} />
       {text ? (
         <span
@@ -24,15 +25,13 @@ const Input = ({
           {typeof text === 'string' ? (
             text
           ) : (
-            <Styled.Filename>
+            <Filename>
               <span>{text.filename}</span>
               <span>.{text.extension}</span>
-            </Styled.Filename>
+            </Filename>
           )}
         </span>
       ) : null}
-    </Styled.Label>
+    </Label>
   )
 }
-
-export default Input

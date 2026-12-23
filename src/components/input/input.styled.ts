@@ -1,6 +1,6 @@
 import { styled } from '@mui/material/styles'
 
-const Label = styled('label')`
+export const Label = styled('label')`
   position: relative;
   flex-grow: 1;
 
@@ -24,7 +24,7 @@ const Label = styled('label')`
   }
 `
 
-const Filename = styled('div')`
+export const Filename = styled('div')`
   display: flex;
   width: 100%;
 
@@ -43,8 +43,3 @@ const Filename = styled('div')`
     display: block;
   }
 `
-
-export default {
-  Label,
-  Filename
-}

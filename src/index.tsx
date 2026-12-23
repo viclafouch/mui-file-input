@@ -1,7 +1,7 @@
 import React from 'react'
 import prettyBytes from 'pretty-bytes'
-import Input from '@components/Input/Input'
-import IconButton from '@mui/material/IconButton'
+import { Input } from '@components/input/input'
+import IconButton, { type IconButtonProps } from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
@@ -15,54 +15,49 @@ import type { MuiFileInputProps } from './index.types'
 
 export type { MuiFileInputProps }
 
-type ConsumerInputSlotProps = {
-  startAdornment?: React.ReactNode
-  inputComponent?: React.ElementType
-  [key: string]: unknown
-}
-
-const EMPTY_OBJECT = {} as Record<string, unknown>
+const EMPTY_ICON_BUTTON_PROPS: IconButtonProps = {}
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect
 
-export const MuiFileInput = (props: MuiFileInputProps) => {
-  const {
-    value,
-    onChange,
-    disabled,
-    getInputText,
-    getSizeText,
-    placeholder,
-    hideSizeText,
-    ref,
-    slotProps,
-    multiple,
-    className,
-    clearIconButtonProps = EMPTY_OBJECT,
-    ...restTextFieldProps
-  } = props
+export const MuiFileInput = ({
+  value,
+  onChange,
+  disabled,
+  getInputText,
+  getSizeText,
+  placeholder,
+  hideSizeText,
+  ref,
+  slotProps,
+  multiple,
+  className,
+  clearIconButtonProps = EMPTY_ICON_BUTTON_PROPS,
+  ...restTextFieldProps
+}: MuiFileInputProps) => {
   const { className: iconButtonClassName = '', ...restClearIconButtonProps } =
     clearIconButtonProps
   const inputRef = React.useRef<HTMLInputElement>(null)
 
-  const consumerInputSlotProps = slotProps?.input as
-    | ConsumerInputSlotProps
-    | undefined
-  const consumerStartAdornment = consumerInputSlotProps?.startAdornment
-  const { startAdornment, inputComponent, ...consumerRestInputSlotProps } =
-    consumerInputSlotProps ?? EMPTY_OBJECT
-  void startAdornment
-  void inputComponent
+  const consumerInputSlotProps =
+    typeof slotProps?.input === 'function' ? undefined : slotProps?.input
+  const {
+    startAdornment: consumerStartAdornment,
+    inputComponent,
+    ...consumerRestInputSlotProps
+  } = consumerInputSlotProps ?? {}
 
-  const consumerHtmlInputProps = slotProps?.htmlInput as
-    | Record<string, unknown>
-    | undefined
-  const { multiple: htmlMultiple, ...consumerRestHtmlInputProps } =
-    consumerHtmlInputProps ?? EMPTY_OBJECT
-  void htmlMultiple
+  const consumerHtmlInputProps =
+    typeof slotProps?.htmlInput === 'function'
+      ? undefined
+      : slotProps?.htmlInput
+  const isMultipleFromHtmlInput = Boolean(
+    consumerHtmlInputProps &&
+    'multiple' in consumerHtmlInputProps &&
+    consumerHtmlInputProps.multiple
+  )
 
-  const isMultiple = multiple || Boolean(consumerHtmlInputProps?.multiple)
+  const isMultiple = multiple || isMultipleFromHtmlInput
 
   const resetInputValue = () => {
     if (inputRef.current) {
@@ -72,7 +67,7 @@ export const MuiFileInput = (props: MuiFileInputProps) => {
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const fileList = event.target.files
-    const files = fileList ? Array.from(fileList) : []
+    const files = fileList ? [...fileList] : []
 
     if (multiple) {
       onChange?.(files)
@@ -81,7 +76,7 @@ export const MuiFileInput = (props: MuiFileInputProps) => {
         resetInputValue()
       }
     } else {
-      onChange?.(files[0] || null)
+      onChange?.(files[0] ?? null)
 
       if (!files[0]) {
         resetInputValue()
@@ -121,6 +116,7 @@ export const MuiFileInput = (props: MuiFileInputProps) => {
     }
 
     if (typeof getInputText === 'function' && value !== undefined) {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- value and getInputText come from the same member of the props union, a link TypeScript loses here
       return getInputText(value as File & File[])
     }
 
@@ -137,6 +133,7 @@ export const MuiFileInput = (props: MuiFileInputProps) => {
 
   const getTotalSizeText = () => {
     if (typeof getSizeText === 'function' && value !== undefined) {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- value and getSizeText come from the same member of the props union, a link TypeScript loses here
       return getSizeText(value as File & File[])
     }
 
@@ -200,11 +197,11 @@ export const MuiFileInput = (props: MuiFileInputProps) => {
         },
         htmlInput: {
           text: getDisplayText(),
-          multiple: isMultiple,
           ref: inputRef,
           isPlaceholder: !hasAtLeastOneFile,
           placeholder,
-          ...consumerRestHtmlInputProps
+          ...consumerHtmlInputProps,
+          multiple: isMultiple
         }
       }}
       {...restTextFieldProps}
