@@ -1,5 +1,5 @@
 {
-  "name": "mui-file-input",
+  "name": "mui-file-input-docs",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -18,7 +18,7 @@
     "@docusaurus/core": "^3.9.2",
     "@docusaurus/preset-classic": "^3.9.2",
     "@mdx-js/react": "^3.1.1",
-    "@mui/icons-material": "^7.3.9",
+    "@mui/icons-material": "^9.0.0",
     "clsx": "^2.1.1",
     "mui-file-input": "^9.0.0",
     "prism-react-renderer": "^2.4.1",
