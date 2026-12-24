@@ -55,6 +55,16 @@ export default nextConfig
 
 ## [Documentation](https://viclafouch.github.io/mui-file-input/)
 
+## Migrate from v9 to v10
+
+The components, their props and the exported names do not change.
+
+- The published file is now `dist/index.js`. An import of `mui-file-input` stays the same. An import of `mui-file-input/dist/mui-file-input.es.js` must become `mui-file-input`.
+- `package.json` has no `main` field anymore, only `exports`. A tool that does not read `exports`, such as webpack 4, no longer finds the package.
+- `pretty-bytes` is no longer copied into the published file. Your package manager installs it, and your app shares one copy of it.
+- The published file is no longer minified: the bundler of your app does it.
+- The package declares `sideEffects: false`, so a bundler drops what your app does not use.
+
 ## Changelog
 
 Go to [GitHub Releases](https://github.com/viclafouch/mui-file-input/releases)

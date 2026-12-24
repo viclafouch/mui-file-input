@@ -1,6 +1,6 @@
 import React from 'react'
 import axe from 'axe-core'
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { render } from '@testing-library/react'
 import { MuiFileInput } from './index'
 
@@ -23,6 +23,7 @@ describe('components/MuiFileInput', () => {
       />
     )
     const input = screen.getByLabelText('Upload')
+
     expect(input).toHaveAttribute('accept', '.xlsx')
   })
 
@@ -44,6 +45,7 @@ describe('components/MuiFileInput', () => {
         ]
       }
     })
+
     expect(results.violations).toHaveLength(0)
   })
 })
