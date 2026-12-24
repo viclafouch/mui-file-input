@@ -6,9 +6,9 @@ import { MuiFileInput } from './index'
 
 describe('components/MuiFileInput', () => {
   it('should not crash', () => {
-    expect(() => {
-      return render(<MuiFileInput />)
-    }).not.toThrow()
+    const screen = render(<MuiFileInput />)
+
+    expect(screen.getByTitle('Clear')).toBeInTheDocument()
   })
 
   it('should apply slotProps.htmlInput props to the native input', () => {
