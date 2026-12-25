@@ -8,7 +8,7 @@ The package ships its types. The props are defined within the `MuiFileInputProps
 
 ```tsx
 import React from 'react'
-import { MuiFileInput, type MuiFileInputProps } from 'mui-file-input'
+import { MuiFileInput } from 'mui-file-input'
 
 const MyComponent = () => {
   const [value, setValue] = React.useState<File | null>(null)

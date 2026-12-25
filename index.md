@@ -57,18 +57,14 @@ The props are defined within `MuiFileInputProps`.
 
 ### `value`
 
-- Type: `File` | `null` | `undefined`
-- or if `multiple` is present: `File[]` | `undefined`
+- Type: `File | null`
+- or if `multiple` is present: `File[]`
 - Default: `undefined`: the component keeps the files itself
 
 Start a controlled value at `null`, or `[]` with `multiple`, not at `undefined`. Give a new array at each change: an array changed in place is not seen.
 
-#### Example
-
 ```tsx
-const file = new File(["foo"], "foo.txt", {
-  type: "text/plain",
-});
+const file = new File(['foo'], 'foo.txt', { type: 'text/plain' })
 
 <MuiFileInput />
 <MuiFileInput value={file} />
@@ -79,18 +75,23 @@ const file = new File(["foo"], "foo.txt", {
 
 - Type: `(value: File | null) => void`
 - or if `multiple` is present: `(value: File[]) => void`
+- Default: `undefined`
 
 Gets called once the user updates the file value.
 
 ```tsx
-const handleChange = (value) => {}
+const handleChange = (value) => {
+  /**
+  value: File
+  **/
+}
 
 <MuiFileInput onChange={handleChange} />
 ```
 
 ### `slotProps.htmlInput => accept`
 
-- Type: `string | undefined`
+- Type: `string`
 - Default: `undefined`
 
 The native [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept) attribute: the types of files that the user can choose.
@@ -187,6 +188,25 @@ import DeleteIcon from '@mui/icons-material/Delete'
 />
 ```
 
+To add an icon before the text, use the `input` slot of the TextField:
+
+```jsx
+import AttachFileIcon from '@mui/icons-material/AttachFile'
+import InputAdornment from '@mui/material/InputAdornment'
+
+<MuiFileInput
+  slotProps={{
+    input: {
+      startAdornment: (
+        <InputAdornment position="start">
+          <AttachFileIcon />
+        </InputAdornment>
+      )
+    }
+  }}
+/>
+```
+
 ### `slots`
 
 A component that replaces the one of a slot. It receives the props of the slot and its `ownerState`, except for an icon, which receives the props of an [SvgIcon](https://mui.com/material-ui/api/svg-icon/).
@@ -265,29 +285,8 @@ declare module '@mui/material/styles' {
 
 `MuiFileInput` also accepts the props of the MUI [TextField](https://mui.com/material-ui/api/text-field/), except `multiline`, `select`, `type`, `inputProps` and `InputProps`. For the last two, use [`slotProps`](https://viclafouch.github.io/mui-file-input/docs/css.md#slotprops).
 
-#### Example
-
 ```jsx
-import AttachFileIcon from '@mui/icons-material/AttachFile'
-import InputAdornment from '@mui/material/InputAdornment'
-
-<MuiFileInput
-  size="small"
-  variant="outlined"
-  disabled
-  slotProps={{
-    htmlInput: {
-      accept: 'video/*'
-    },
-    input: {
-      startAdornment: (
-        <InputAdornment position="start">
-          <AttachFileIcon />
-        </InputAdornment>
-      )
-    }
-  }}
-/>
+<MuiFileInput size="small" variant="outlined" disabled />
 ```
 
 ---
@@ -318,7 +317,7 @@ const App = () => {
   })
 
   const onSubmit = (data) => {
-    alert(data.file?.name)
+    alert(data.file.name)
   }
 
   return (
@@ -326,11 +325,12 @@ const App = () => {
       <Controller
         name="file"
         control={control}
+        rules={{ validate: (file) => file !== null }}
         render={({ field: { ref, ...field }, fieldState }) => (
           <MuiFileInput
             {...field}
             inputRef={ref}
-            helperText={fieldState.invalid ? "File is invalid" : ""}
+            helperText={fieldState.invalid ? 'Choose a file' : ''}
             error={fieldState.invalid}
           />
         )}
@@ -345,7 +345,7 @@ const App = () => {
 }
 ```
 
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-file-input-llrkce?fontsize=14&hidenavigation=1&theme=dark)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-file-input-llrkce?fontsize=14&hidenavigation=1&theme=dark)
 
 ---
 
@@ -355,7 +355,7 @@ The package ships its types. The props are defined within the `MuiFileInputProps
 
 ```tsx
 import React from 'react'
-import { MuiFileInput, type MuiFileInputProps } from 'mui-file-input'
+import { MuiFileInput } from 'mui-file-input'
 
 const MyComponent = () => {
   const [value, setValue] = React.useState<File | null>(null)

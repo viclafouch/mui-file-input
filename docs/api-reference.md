@@ -8,18 +8,14 @@ The props are defined within `MuiFileInputProps`.
 
 ## `value`
 
-- Type: `File` | `null` | `undefined`
-- or if `multiple` is present: `File[]` | `undefined`
+- Type: `File | null`
+- or if `multiple` is present: `File[]`
 - Default: `undefined`: the component keeps the files itself
 
 Start a controlled value at `null`, or `[]` with `multiple`, not at `undefined`. Give a new array at each change: an array changed in place is not seen.
 
-### Example
-
 ```tsx
-const file = new File(["foo"], "foo.txt", {
-  type: "text/plain",
-});
+const file = new File(['foo'], 'foo.txt', { type: 'text/plain' })
 
 <MuiFileInput />
 <MuiFileInput value={file} />
@@ -30,18 +26,23 @@ const file = new File(["foo"], "foo.txt", {
 
 - Type: `(value: File | null) => void`
 - or if `multiple` is present: `(value: File[]) => void`
+- Default: `undefined`
 
 Gets called once the user updates the file value.
 
 ```tsx
-const handleChange = (value) => {}
+const handleChange = (value) => {
+  /**
+  value: File
+  **/
+}
 
 <MuiFileInput onChange={handleChange} />
 ```
 
 ## `slotProps.htmlInput => accept`
 
-- Type: `string | undefined`
+- Type: `string`
 - Default: `undefined`
 
 The native [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept) attribute: the types of files that the user can choose.
