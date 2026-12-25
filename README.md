@@ -2,6 +2,7 @@
   <img src="https://viclafouch.github.io/mui-file-input/img/logo.svg" height="80" alt="" />
   <h1>MUI file input</h1>
   <p>A file input for <a href="https://mui.com/">MUI</a></p>
+  <img src="https://github.com/viclafouch/mui-file-input/blob/main/mui-file-input.gif" width="100%" alt="The file input in use" />
 </div>
 
 ```bash
