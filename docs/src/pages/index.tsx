@@ -2,45 +2,56 @@ import React from 'react'
 import { clsx } from 'clsx'
 import { MuiFileInput } from 'mui-file-input'
 import Link from '@docusaurus/Link'
+import useBaseUrl from '@docusaurus/useBaseUrl'
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
-import AttachFileIcon from '@mui/icons-material/AttachFile'
-import InputAdornment from '@mui/material/InputAdornment'
-import DocusaurusImageUrl from '@site/static/img/logo.svg'
+import { createTheme, ThemeProvider } from '@mui/material/styles'
 import Layout from '@theme/Layout'
 import '@site/src/css/index.css'
 import styles from './index.module.css'
 
-const HomepageHeader = () => {
-  const { siteConfig } = useDocusaurusContext()
+const theme = createTheme({
+  cssVariables: { colorSchemeSelector: '[data-theme="%s"]' },
+  colorSchemes: { light: true, dark: true }
+})
+
+const colorSchemeOwnedByDocusaurus = {
+  colorSchemeNode: null,
+  storageManager: null
+}
+
+const Demo = () => {
   const [files, setFiles] = React.useState<File[]>([])
 
-  const handleChange = (newFiles: File[]) => {
-    setFiles(newFiles)
-  }
+  return (
+    <MuiFileInput
+      fullWidth
+      multiple
+      label="Files"
+      placeholder="Insert a file"
+      value={files}
+      onChange={setFiles}
+    />
+  )
+}
+
+const HomepageHeader = () => {
+  const { siteConfig } = useDocusaurusContext()
+  const logoUrl = useBaseUrl('/img/logo.svg')
 
   return (
     <main className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
-        <DocusaurusImageUrl width={100} height={100} />
+        <img src={logoUrl} alt="" height={100} />
         <h1 className="hero__title">{siteConfig.title}</h1>
-        <p className={clsx('hero__subtitle', styles.subtitle)}>
-          {siteConfig.tagline}
+        <p className="hero__subtitle">
+          A file input designed for the React library{' '}
+          <Link href="https://mui.com">MUI</Link>.
         </p>
-        <MuiFileInput
-          value={files}
-          multiple
-          onChange={handleChange}
-          placeholder="Insert a file"
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <AttachFileIcon />
-                </InputAdornment>
-              )
-            }
-          }}
-        />
+        <div className={styles.demo}>
+          <ThemeProvider theme={theme} {...colorSchemeOwnedByDocusaurus}>
+            <Demo />
+          </ThemeProvider>
+        </div>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"

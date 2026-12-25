@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://viclafouch.github.io/mui-file-input/img/logo.svg" width="80" alt="" />
+  <img src="https://viclafouch.github.io/mui-file-input/img/logo.svg" height="80" alt="" />
   <h1>MUI file input</h1>
   <p>A file input for <a href="https://mui.com/">MUI</a></p>
 </div>

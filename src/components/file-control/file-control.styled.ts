@@ -6,11 +6,15 @@ export const Control: React.ComponentType<React.ComponentProps<'label'>> =
     position: 'relative'
   })
 
+const WIDTH_WHATEVER_THE_FILE_NAME = '18em'
+
 export const Text: React.ComponentType<React.ComponentProps<'span'>> = styled(
   'span'
 )({
   display: 'flex',
-  whiteSpace: 'pre'
+  whiteSpace: 'pre',
+  contain: 'inline-size',
+  containIntrinsicInlineSize: WIDTH_WHATEVER_THE_FILE_NAME
 })
 
 export const NativeInput: React.ComponentType<React.ComponentProps<'input'>> =
