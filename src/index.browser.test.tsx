@@ -98,6 +98,25 @@ const DirtyForm = () => {
   )
 }
 
+const ActionForm = () => {
+  const [message, action] = React.useActionState(() => {
+    return 'Sent'
+  }, 'Draft')
+
+  return (
+    <form action={action}>
+      <MuiFileInput
+        label="Upload"
+        inputRef={(element: HTMLElement | null) => {
+          element?.setAttribute('data-message', message)
+        }}
+      />
+      <button type="submit">Send</button>
+      <output>{message}</output>
+    </form>
+  )
+}
+
 describe('components/MuiFileInput', () => {
   it('should give the chosen file, then display its name and its size', async () => {
     const handleChange = vi.fn(() => {})
@@ -422,6 +441,15 @@ describe('components/MuiFileInput in a form', () => {
 
     await expect.element(page.getByText('README')).toBeVisible()
     expect(getSentNames()).toStrictEqual(['README'])
+  })
+
+  it('should reset after the action of the form', async () => {
+    await render(<ActionForm />)
+    await userEvent.upload(getInput(), notes)
+    await page.getByRole('button', { name: 'Send' }).click()
+
+    await expect.element(page.getByText('Sent')).toBeVisible()
+    await expect.element(page.getByText('README')).not.toBeInTheDocument()
   })
 
   it('should keep its file when the reset of the form is prevented', async () => {
