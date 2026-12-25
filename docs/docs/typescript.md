@@ -4,9 +4,7 @@ sidebar_position: 6
 
 # TypeScript
 
-This package is written in **TypeScript**. So you don't need to create your own types. Here an example if you use **TypeScript**.
-
-**Nota bene**: Props are defined within the `MuiFileInputProps` type.
+The package ships its types. The props are defined within the `MuiFileInputProps` type.
 
 ```tsx
 import React from 'react'

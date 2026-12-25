@@ -4,13 +4,15 @@ sidebar_position: 3
 
 # API Reference
 
-This article discusses the API and props of **MuiFileInput**. Props are defined within `MuiFileInputProps`.
+The props are defined within `MuiFileInputProps`.
 
 ## `value`
 
 - Type: `File` | `null` | `undefined`
 - or if `multiple` is present: `File[]` | `undefined`
 - Default: `undefined`: the component keeps the files itself
+
+Start a controlled value at `null`, or `[]` with `multiple`, not at `undefined`. Give a new array at each change: an array changed in place is not seen.
 
 ### Example
 
@@ -42,8 +44,7 @@ const handleChange = (value) => {}
 - Type: `string | undefined`
 - Default: `undefined`
 
-Like the native `accept` attribute, when present, it specifies that the user is allowed to enter (`png`, `jpeg`, videos, `pdf`..).
-Check here for more info: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept
+The native [`accept`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept) attribute: the types of files that the user can choose.
 
 ```tsx
 <MuiFileInput slotProps={{ htmlInput: { accept: 'video/*' } }} />
@@ -56,11 +57,9 @@ Check here for more info: https://developer.mozilla.org/en-US/docs/Web/HTML/Attr
 - Type: `boolean`
 - Default: `false`
 
-Like the native `multiple` attribute, when present, it specifies that the user is allowed to enter more than one value in the `<input>` element.
-The type of the `value` prop will be `File[]` instead of `File`.
+Lets the user choose several files. [`value`](#value) is then a `File[]`.
 
 ```tsx
-// TS will throw an error if the value is a single File instead of an array of Files.
 <MuiFileInput multiple />
 ```
 
@@ -69,7 +68,7 @@ The type of the `value` prop will be `File[]` instead of `File`.
 - Type: `boolean`
 - Default: `false`
 
-In case you do not want to display the size of the current value.
+Hides the size of the files.
 
 ```tsx
 <MuiFileInput hideSizeText />
@@ -81,10 +80,10 @@ In case you do not want to display the size of the current value.
 - or if `multiple` is present: `(value: File[]) => string`
 - Default: `undefined`
 
-Customize the render text inside the TextField.
+The text displayed for the chosen files, their name by default.
 
 ```tsx
-<MuiFileInput getInputText={(value) => value ? 'Thanks!' : ''} />
+<MuiFileInput getInputText={(value) => value?.name.toUpperCase() ?? ''} />
 ```
 
 ## `getSizeText`
@@ -93,7 +92,7 @@ Customize the render text inside the TextField.
 - or if `multiple` is present: `(value: File[]) => string`
 - Default: `undefined`
 
-Customize the render text inside the size Typography.
+The text of the size.
 
 ```tsx
 <MuiFileInput getSizeText={(value) => 'Very big'} />

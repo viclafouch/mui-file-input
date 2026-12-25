@@ -4,7 +4,7 @@ sidebar_position: 7
 
 # React Hook Form
 
-Here an example if you want to plug `MuiFileInput` to your form using [React Hook Form](https://react-hook-form.com/).
+`MuiFileInput` in a form of [React Hook Form](https://react-hook-form.com/):
 
 ```tsx
 import React from 'react'
@@ -20,7 +20,7 @@ const App = () => {
   })
 
   const onSubmit = (data) => {
-    alert(JSON.stringify(data))
+    alert(data.file?.name)
   }
 
   return (
