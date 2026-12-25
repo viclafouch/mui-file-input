@@ -1,0 +1,15 @@
+# MUI file input
+
+> A file input designed for the React library MUI
+
+All the pages in one file: [index.md](https://viclafouch.github.io/mui-file-input/index.md), also served as llms-full.txt. A live demo runs on https://viclafouch.github.io/mui-file-input/
+
+## Table of Contents
+
+- [Getting Started](https://viclafouch.github.io/mui-file-input/docs/getting-started.md): Install mui-file-input, render a first file input, and use it with Next.js and TanStack Start.
+- [API Reference](https://viclafouch.github.io/mui-file-input/docs/api-reference.md): Every prop of MuiFileInput, with its type, its default and an example.
+- [Customization](https://viclafouch.github.io/mui-file-input/docs/css.md): Style MuiFileInput and replace its parts with slots, slotProps, classes and the MUI theme.
+- [TextField inheritance](https://viclafouch.github.io/mui-file-input/docs/inheritance.md): The props of the MUI TextField that MuiFileInput accepts, and those it refuses.
+- [Playground](https://viclafouch.github.io/mui-file-input/docs/playground.md): Try MuiFileInput live in a CodeSandbox.
+- [React Hook Form](https://viclafouch.github.io/mui-file-input/docs/react-hook-form.md): Use MuiFileInput in a form of React Hook Form, with validation.
+- [TypeScript](https://viclafouch.github.io/mui-file-input/docs/typescript.md): Use MuiFileInput with its types, in a complete example.

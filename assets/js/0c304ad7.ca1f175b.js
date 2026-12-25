@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkmui_file_input_docs=globalThis.webpackChunkmui_file_input_docs||[]).push([["24"],{2149(e){e.exports=JSON.parse('{"metadata":{"permalink":"/mui-file-input/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
