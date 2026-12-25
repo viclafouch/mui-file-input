@@ -1,4 +1,5 @@
 ---
+description: Install mui-file-input, render a first file input, and use it with Next.js and TanStack Start.
 sidebar_position: 1
 ---
 
