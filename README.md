@@ -38,30 +38,23 @@ const MyComponent = () => {
 
 ## Next.js integration
 
-Learn how to use MUI File Input with [Next.js](https://nextjs.org/).
-
-Once you have installed `MUI File Input` in your Next.js project, it is important to transpile it as it is an ESM package first.
-
-```js
-// next.config.mjs
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  transpilePackages: ['mui-file-input'],
-  // your config
-}
-
-export default nextConfig
-```
+The components carry `'use client'`: import them from a Server Component or a Client Component, with nothing to configure.
 
 ## [Documentation](https://viclafouch.github.io/mui-file-input/)
 
 ## Migrate from v9 to v10
 
-The components, their props and the exported names do not change.
-
+- MUI 9 and React 19 are required. With MUI 7 or React 18, stay on v9.
+- The supported browsers are [those of MUI 9](https://mui.com/material-ui/getting-started/supported-platforms/): Chrome 117, Edge 121, Firefox 121 and Safari 17.
+- The components carry `'use client'`: `transpilePackages` is no longer needed in Next.js.
+- `slotProps` also takes functions, and your handlers run beside those of the component instead of replacing them.
+- The theme customizes the component through `components.MuiFileInput`: `defaultProps`, `styleOverrides` and `variants`.
+- The text lines up with the one of a `TextField`, in the three variants. Remove any padding that your styles add to make up for it.
+- The clear button shows an icon by default. `clearIconButtonProps.children` still replaces it, and `clearIconButtonProps.onClick` now runs after the file is cleared instead of replacing the clearing.
+- The label stays above the text as soon as there is a file or a placeholder.
 - The published file is now `dist/index.js`. An import of `mui-file-input` stays the same. An import of `mui-file-input/dist/mui-file-input.es.js` must become `mui-file-input`.
 - `package.json` has no `main` field anymore, only `exports`. A tool that does not read `exports`, such as webpack 4, no longer finds the package.
-- `pretty-bytes` is no longer copied into the published file. Your package manager installs it, and your app shares one copy of it.
+- `pretty-bytes` is gone: the package has no dependency. A size of `999 999` bytes now reads `1 MB` instead of `1000 kB`.
 - The published file is no longer minified: the bundler of your app does it.
 - The package declares `sideEffects: false`, so a bundler drops what your app does not use.
 

@@ -1,24 +1,47 @@
-export function getTotalFilesSize(files: File[]) {
-  return files.reduce((previousValue, currentFile) => {
-    return previousValue + currentFile.size
+const UNITS = ['B', 'kB', 'MB', 'GB', 'TB', 'PB']
+const BYTES_PER_UNIT = 1000
+const SIGNIFICANT_DIGITS = 3
+
+function roundSize(size: number): number {
+  return Number(size.toPrecision(SIGNIFICANT_DIGITS))
+}
+
+export function formatFileSize(bytes: number): string {
+  let unitIndex = 0
+  let size = bytes
+
+  while (roundSize(size) >= BYTES_PER_UNIT && unitIndex < UNITS.length - 1) {
+    unitIndex += 1
+    size = bytes / BYTES_PER_UNIT ** unitIndex
+  }
+
+  return `${roundSize(size)} ${UNITS[unitIndex]}`
+}
+
+export function getFiles(value: File | File[] | null | undefined): File[] {
+  return [value].flat().filter((file) => {
+    return file instanceof File
+  })
+}
+
+export function getTotalFilesSize(files: readonly File[]): number {
+  return files.reduce((total, file) => {
+    return total + file.size
   }, 0)
 }
 
-export function matchIsFile(
-  value: File | File[] | null | undefined
-): value is File {
-  return typeof window !== 'undefined' && value instanceof File
+export type FileName = {
+  basename: string
+  extension: string
 }
 
-export function getFileDetails(value: File | File[]) {
-  const name = matchIsFile(value) ? value.name : (value[0]?.name ?? '')
+export function splitFileName(name: string): FileName {
   const lastDotIndex = name.lastIndexOf('.')
-  const extension = lastDotIndex !== -1 ? name.slice(lastDotIndex + 1) : ''
-  const filenameWithoutExtension =
-    lastDotIndex !== -1 ? name.slice(0, lastDotIndex) : name
 
-  return {
-    filename: filenameWithoutExtension,
-    extension
-  }
+  return lastDotIndex === -1
+    ? { basename: name, extension: '' }
+    : {
+        basename: name.slice(0, lastDotIndex),
+        extension: name.slice(lastDotIndex)
+      }
 }

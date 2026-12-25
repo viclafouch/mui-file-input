@@ -28,9 +28,10 @@ const App = () => {
       <Controller
         name="file"
         control={control}
-        render={({ field, fieldState }) => (
+        render={({ field: { ref, ...field }, fieldState }) => (
           <MuiFileInput
             {...field}
+            inputRef={ref}
             helperText={fieldState.invalid ? "File is invalid" : ""}
             error={fieldState.invalid}
           />

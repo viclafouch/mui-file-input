@@ -1,43 +1,49 @@
 import React from 'react'
 import AttachFileIcon from '@mui/icons-material/AttachFile'
-import CloseIcon from '@mui/icons-material/Close'
-import { createTheme, ThemeProvider } from '@mui/material'
-import type { Meta, StoryFn } from '@storybook/react-vite'
+import preview from '@storybook-config/preview'
 import { MuiFileInput } from './index'
 
-export default {
+const meta = preview.meta({
   title: 'MuiFileInput',
   component: MuiFileInput
-} satisfies Meta<typeof MuiFileInput>
+})
 
-const theme = createTheme()
-
-export const Primary: StoryFn<typeof MuiFileInput> = () => {
-  const [value, setValue] = React.useState<File[]>([])
-
-  const handleChange = (newValue: File[]) => {
-    setValue(newValue)
-  }
+const SingleFileInput = () => {
+  const [file, setFile] = React.useState<File | null>(null)
 
   return (
-    <ThemeProvider theme={theme}>
-      <MuiFileInput
-        sx={{ width: 300 }}
-        placeholder="Choisir un fichier"
-        clearIconButtonProps={{
-          children: <CloseIcon fontSize="small" />
-        }}
-        slotProps={{
-          input: {
-            startAdornment: <AttachFileIcon />
-          }
-        }}
-        required
-        multiple
-        value={value}
-        onChange={handleChange}
-        label="Your photo"
-      />
-    </ThemeProvider>
+    <MuiFileInput
+      label="Your photo"
+      placeholder="Choose a file"
+      value={file}
+      onChange={setFile}
+    />
   )
 }
+
+const MultipleFilesInput = () => {
+  const [files, setFiles] = React.useState<File[]>([])
+
+  return (
+    <MuiFileInput
+      multiple
+      label="Your photos"
+      placeholder="Choose your files"
+      value={files}
+      onChange={setFiles}
+      slotProps={{ input: { startAdornment: <AttachFileIcon /> } }}
+    />
+  )
+}
+
+export const Primary = meta.story({
+  render: () => {
+    return <SingleFileInput />
+  }
+})
+
+export const Multiple = meta.story({
+  render: () => {
+    return <MultipleFilesInput />
+  }
+})

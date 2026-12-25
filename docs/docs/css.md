@@ -37,3 +37,47 @@ function MyComponent() {
   return <MuiFileInputStyled />
 }
 ```
+
+## Theme
+
+The theme customizes every `MuiFileInput` of your app, as it does [any MUI component](https://mui.com/material-ui/customization/theme-components/).
+
+```jsx
+import { createTheme } from '@mui/material/styles'
+
+const theme = createTheme({
+  components: {
+    MuiFileInput: {
+      defaultProps: { placeholder: 'Choose a file' },
+      styleOverrides: {
+        root: { minWidth: 300 }
+      }
+    }
+  }
+})
+```
+
+In TypeScript, declare the component once in your app, as [MUI does for a custom component](https://mui.com/material-ui/customization/creating-themed-components/#typescript):
+
+```ts
+import type { ComponentsOverrides, ComponentsVariants, Theme } from '@mui/material/styles'
+import type { MuiFileInputProps } from 'mui-file-input'
+
+declare module '@mui/material/styles' {
+  interface ComponentNameToClassKey {
+    MuiFileInput: 'root'
+  }
+
+  interface ComponentsPropsList {
+    MuiFileInput: Partial<MuiFileInputProps>
+  }
+
+  interface Components {
+    MuiFileInput?: {
+      defaultProps?: ComponentsPropsList['MuiFileInput']
+      styleOverrides?: ComponentsOverrides<Theme>['MuiFileInput']
+      variants?: ComponentsVariants['MuiFileInput']
+    }
+  }
+}
+```

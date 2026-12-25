@@ -104,20 +104,16 @@ Customize the render text inside the size Typography.
 - Type: `IconButtonProps`
 - Default: `{}`
 
-Override the clear IconButton and add a MUI icon.
-
-See all IconButtonProps: https://mui.com/material-ui/api/icon-button/
-
-⚠ You have to install [@mui/icons-material](https://www.npmjs.com/package/@mui/icons-material) library yourself.
+Props of the clear [IconButton](https://mui.com/material-ui/api/icon-button/), to translate its name or to replace its icon.
 
 ```tsx
-import CloseIcon from '@mui/icons-material/Close'
-//...
+import DeleteIcon from '@mui/icons-material/Delete'
 
 <MuiFileInput
   clearIconButtonProps={{
-    title: "Remove",
-    children: <CloseIcon fontSize="small" />
+    title: 'Remove',
+    'aria-label': 'Remove',
+    children: <DeleteIcon fontSize="small" />
   }}
 />
 ```
