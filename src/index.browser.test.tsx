@@ -9,6 +9,8 @@ import { fileInputClasses, MuiFileInput } from './index'
 
 const PHOTO_SIZE = 1500
 const LONG_NAME = 'long-name-long-name-long-name-long-name'
+const REPEATS_WIDER_THAN_THE_SCREEN = 5
+const MIN_READABLE_WIDTH = 300
 const photo = new File(['x'.repeat(PHOTO_SIZE)], 'holiday.photo.png', {
   type: 'image/png'
 })
@@ -127,6 +129,33 @@ describe('components/MuiFileInput', () => {
     const size = page.getByText('0 B').element().getBoundingClientRect()
 
     expect(extension.right).toBeLessThanOrEqual(size.left)
+  })
+
+  it('should keep its width, however long the file name is', async () => {
+    const files = [
+      'a.png',
+      `${LONG_NAME.repeat(REPEATS_WIDER_THAN_THE_SCREEN)}.png`
+    ].map((name) => {
+      return new File(['x'.repeat(PHOTO_SIZE)], name)
+    })
+    await render(
+      <>
+        {files.map((file) => {
+          return <MuiFileInput key={file.name} label={file.name} value={file} />
+        })}
+      </>
+    )
+    const [shortWidth, longWidth] = files.map(({ name }) => {
+      const root = page
+        .getByLabelText(name, { exact: true })
+        .element()
+        .closest(`.${fileInputClasses.root}`)
+
+      return root?.getBoundingClientRect().width
+    })
+
+    expect(shortWidth).toBeGreaterThan(MIN_READABLE_WIDTH)
+    expect(longWidth).toBe(shortWidth)
   })
 
   it.each(['outlined', 'filled', 'standard'] as const)(

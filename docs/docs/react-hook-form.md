@@ -21,7 +21,7 @@ const App = () => {
   })
 
   const onSubmit = (data) => {
-    alert(data.file?.name)
+    alert(data.file.name)
   }
 
   return (
@@ -29,11 +29,12 @@ const App = () => {
       <Controller
         name="file"
         control={control}
+        rules={{ validate: (file) => file !== null }}
         render={({ field: { ref, ...field }, fieldState }) => (
           <MuiFileInput
             {...field}
             inputRef={ref}
-            helperText={fieldState.invalid ? "File is invalid" : ""}
+            helperText={fieldState.invalid ? 'Choose a file' : ''}
             error={fieldState.invalid}
           />
         )}
@@ -48,4 +49,4 @@ const App = () => {
 }
 ```
 
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-file-input-llrkce?fontsize=14&hidenavigation=1&theme=dark)
+[![Open in CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/react-hook-form-with-mui-file-input-llrkce?fontsize=14&hidenavigation=1&theme=dark)

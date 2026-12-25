@@ -37,6 +37,25 @@ import DeleteIcon from '@mui/icons-material/Delete'
 />
 ```
 
+To add an icon before the text, use the `input` slot of the TextField:
+
+```jsx
+import AttachFileIcon from '@mui/icons-material/AttachFile'
+import InputAdornment from '@mui/material/InputAdornment'
+
+<MuiFileInput
+  slotProps={{
+    input: {
+      startAdornment: (
+        <InputAdornment position="start">
+          <AttachFileIcon />
+        </InputAdornment>
+      )
+    }
+  }}
+/>
+```
+
 ## `slots`
 
 A component that replaces the one of a slot. It receives the props of the slot and its `ownerState`, except for an icon, which receives the props of an [SvgIcon](https://mui.com/material-ui/api/svg-icon/).
