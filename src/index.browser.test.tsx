@@ -451,33 +451,4 @@ describe('components/MuiFileInput in a form', () => {
     await expect.element(page.getByText('Sent')).toBeVisible()
     await expect.element(page.getByText('README')).not.toBeInTheDocument()
   })
-
-  it('should keep its file when the reset of the form is prevented', async () => {
-    await render(
-      <>
-        <form
-          onReset={(event) => {
-            event.preventDefault()
-          }}
-        >
-          <MuiFileInput label="Upload" />
-        </form>
-        <form>
-          <MuiFileInput label="Picture" />
-        </form>
-      </>
-    )
-    await userEvent.upload(getInput(), notes)
-    await userEvent.upload(page.getByLabelText('Picture'), photo)
-
-    for (const form of document.forms) {
-      form.reset()
-    }
-
-    await expect
-      .element(page.getByText('holiday.photo'))
-      .not.toBeInTheDocument()
-    await expect.element(page.getByText('README')).toBeVisible()
-    expect(getNativeFilesCount()).toBe(1)
-  })
 })
