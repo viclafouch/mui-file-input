@@ -250,7 +250,11 @@ describe('components/MuiFileInput', () => {
       MuiButton: {},
       MuiFileInput: {
         defaultProps: { placeholder: 'Drop' },
-        variants: [{ props: { multiple: true }, style: { opacity: 0.5 } }]
+        styleOverrides: {
+          root: {
+            variants: [{ props: { multiple: true }, style: { opacity: 0.5 } }]
+          }
+        }
       }
     }
     const theme = createTheme({ components })
