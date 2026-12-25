@@ -1,4 +1,5 @@
 ---
+description: Every prop of MuiFileInput, with its type, its default and an example.
 sidebar_position: 3
 ---
 
@@ -100,4 +101,4 @@ The text of the size.
 
 ## `slots`, `slotProps`, `classes`
 
-See [Customization](/docs/css/).
+See [Customization](./css.md).

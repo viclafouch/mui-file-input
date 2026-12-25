@@ -1,4 +1,5 @@
 ---
+description: Try MuiFileInput live in a CodeSandbox.
 sidebar_position: 2
 ---
 

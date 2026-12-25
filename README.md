@@ -21,4 +21,4 @@ const MyComponent = () => {
 }
 ```
 
-[Documentation](https://viclafouch.github.io/mui-file-input/) · [Releases](https://github.com/viclafouch/mui-file-input/releases) · [MIT License](https://github.com/viclafouch/mui-file-input/blob/main/LICENSE)
+[Documentation](https://viclafouch.github.io/mui-file-input/) · [llms.txt](https://viclafouch.github.io/mui-file-input/llms.txt) · [Releases](https://github.com/viclafouch/mui-file-input/releases) · [MIT License](https://github.com/viclafouch/mui-file-input/blob/main/LICENSE)
