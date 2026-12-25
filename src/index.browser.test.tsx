@@ -46,6 +46,12 @@ function getNativeFilesCount() {
   return element instanceof HTMLInputElement ? element.files?.length : undefined
 }
 
+function getSentNames() {
+  return new FormData(document.forms[0]).getAll('file').map((file) => {
+    return file instanceof File ? file.name : file
+  })
+}
+
 function getInsetOfText(element: Element) {
   const root = element.closest('.MuiInputBase-root')
   const control = element.closest('.MuiInputBase-input')
@@ -58,6 +64,56 @@ function getInsetOfText(element: Element) {
     control.getBoundingClientRect().left -
     root.getBoundingClientRect().left +
     Number.parseFloat(getComputedStyle(control).paddingLeft)
+  )
+}
+
+const LastFileInput = () => {
+  const [files, setFiles] = React.useState<File[]>([])
+
+  return (
+    <MuiFileInput
+      label="Upload"
+      name="file"
+      multiple
+      value={files}
+      onChange={(newFiles) => {
+        setFiles(newFiles.slice(-1))
+      }}
+    />
+  )
+}
+
+const DirtyForm = () => {
+  const [isDirty, setIsDirty] = React.useState(false)
+
+  return (
+    <form
+      onInput={() => {
+        setIsDirty(true)
+      }}
+    >
+      <MuiFileInput label="Upload" name="file" required={isDirty} />
+      <output>{isDirty ? 'Unsaved' : 'Saved'}</output>
+    </form>
+  )
+}
+
+const ActionForm = () => {
+  const [message, action] = React.useActionState(() => {
+    return 'Sent'
+  }, 'Draft')
+
+  return (
+    <form action={action}>
+      <MuiFileInput
+        label="Upload"
+        inputRef={(element: HTMLElement | null) => {
+          element?.setAttribute('data-message', message)
+        }}
+      />
+      <button type="submit">Send</button>
+      <output>{message}</output>
+    </form>
   )
 }
 
@@ -329,5 +385,70 @@ describe('components/MuiFileInput', () => {
     })
 
     expect(results.violations).toStrictEqual([])
+  })
+})
+
+describe('components/MuiFileInput in a form', () => {
+  it('should forget the file that the parent refuses', async () => {
+    const handleChange = vi.fn(() => {})
+    await render(
+      <form>
+        <MuiFileInput
+          label="Upload"
+          name="file"
+          value={null}
+          onChange={handleChange}
+        />
+      </form>
+    )
+    await userEvent.upload(getInput(), notes)
+
+    expect(handleChange).toHaveBeenCalledTimes(1)
+    await expect.poll(getNativeFilesCount).toBe(0)
+
+    await userEvent.upload(getInput(), notes)
+
+    expect(handleChange).toHaveBeenCalledTimes(2)
+  })
+
+  it('should send the files that the parent keeps, even after a reset', async () => {
+    await render(
+      <form>
+        <LastFileInput />
+      </form>
+    )
+    await userEvent.upload(getInput(), [photo, notes])
+
+    await expect.poll(getSentNames).toStrictEqual(['README'])
+
+    document.forms[0]?.reset()
+
+    expect(getSentNames()).toStrictEqual([''])
+    await expect.poll(getSentNames).toStrictEqual(['README'])
+  })
+
+  it('should keep the picked file when the form renders on input', async () => {
+    await render(<DirtyForm />)
+    const input = getInput().element()
+    const transfer = new DataTransfer()
+    transfer.items.add(notes)
+    Reflect.set(input, 'files', transfer.files)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+
+    await expect.element(page.getByText('Unsaved')).toBeVisible()
+
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+
+    await expect.element(page.getByText('README')).toBeVisible()
+    expect(getSentNames()).toStrictEqual(['README'])
+  })
+
+  it('should reset after the action of the form', async () => {
+    await render(<ActionForm />)
+    await userEvent.upload(getInput(), notes)
+    await page.getByRole('button', { name: 'Send' }).click()
+
+    await expect.element(page.getByText('Sent')).toBeVisible()
+    await expect.element(page.getByText('README')).not.toBeInTheDocument()
   })
 })

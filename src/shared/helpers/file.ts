@@ -24,6 +24,35 @@ export function getFiles(value: File | File[] | null | undefined): File[] {
   })
 }
 
+export function matchIsSameFiles(
+  filesA: readonly File[],
+  filesB: readonly File[]
+): boolean {
+  return (
+    filesA.length === filesB.length &&
+    filesA.every((file, index) => {
+      return file === filesB[index]
+    })
+  )
+}
+
+export function setNativeFiles(
+  input: HTMLInputElement,
+  files: readonly File[]
+) {
+  if (files.length === 0) {
+    input.value = ''
+  } else if ('DataTransfer' in globalThis) {
+    const transfer = new DataTransfer()
+
+    for (const file of files) {
+      transfer.items.add(file)
+    }
+
+    Reflect.set(input, 'files', transfer.files)
+  }
+}
+
 type SizedFile = Pick<File, 'size'>
 
 function getTotalFilesSize(files: readonly SizedFile[]): number {

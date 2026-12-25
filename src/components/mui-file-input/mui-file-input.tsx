@@ -13,6 +13,7 @@ import {
 } from '@shared/helpers/file'
 import { joinClassNames } from '@shared/helpers/slots'
 import { useFormReset } from '@shared/hooks/use-form-reset'
+import { useNativeFiles } from '@shared/hooks/use-native-files'
 import type { MuiFileInputProps } from '@shared/types/mui-file-input'
 import { Root } from './mui-file-input.styled'
 
@@ -52,6 +53,7 @@ export const MuiFileInput = (inProps: MuiFileInputProps) => {
     state: 'value'
   })
   const files = getFiles(value)
+  const handleNativeFiles = useNativeFiles(inputRef, files)
   const [firstFile] = files
   const ownerState = {
     ...props,
@@ -73,13 +75,10 @@ export const MuiFileInput = (inProps: MuiFileInputProps) => {
 
   useFormReset(inputRef, () => {
     setValue(null)
+    setTimeout(() => {
+      handleNativeFiles([])
+    }, 0)
   })
-
-  React.useLayoutEffect(() => {
-    if (inputRef.current && !firstFile) {
-      inputRef.current.value = ''
-    }
-  }, [firstFile])
 
   const getCustomText = (file: File) => {
     return multiple ? getInputText?.(files) : getInputText?.(file)
@@ -102,7 +101,9 @@ export const MuiFileInput = (inProps: MuiFileInputProps) => {
       disabled={disabled}
       inputRef={handleInputRef}
       onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-        updateFiles([...(event.target.files ?? [])])
+        const newFiles = [...(event.target.files ?? [])]
+        updateFiles(newFiles)
+        handleNativeFiles(newFiles)
       }}
       className={joinClassNames(
         fileInputClasses.root,
