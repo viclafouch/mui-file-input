@@ -5,25 +5,16 @@ sidebar_position: 1
 # Getting Started
 
 ## Install
+
 ```bash
-npm install mui-file-input --save
-```
-or you can use **yarn**
-```bash
-yarn add mui-file-input
-```
-or you can use **pnpm**
-```bash
-pnpm add mui-file-input
+npm install mui-file-input
 ```
 
-We have completed installing the package.
+It needs [MUI](https://mui.com/material-ui/getting-started/installation/) 9, with the styling engine that MUI installs, and React 19. It supports [the browsers of MUI](https://mui.com/material-ui/getting-started/supported-platforms/).
 
 ## Simple usage
 
-Here is a simple usage for using the component:
-
-```tsx
+```jsx
 import React from 'react'
 import { MuiFileInput } from 'mui-file-input'
 
@@ -40,23 +31,16 @@ const MyComponent = () => {
 }
 ```
 
-## Next.js integration
+## Next.js and TanStack Start
 
-Learn how to use MUI File Input with [Next.js](https://nextjs.org/).
+The components render on the server and carry `'use client'`: import them from a Server Component or a Client Component, with nothing to transpile.
 
-Once you have installed `MUI File Input` in your Next.js project, it is important to transpile it as it is an ESM package first.
+In the App Router, MUI needs [its cache provider](https://mui.com/material-ui/integrations/nextjs/) in the root layout. Without it, React reports a hydration error, for any MUI component.
 
-```js
-// next.config.mjs
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  transpilePackages: ['mui-file-input'],
-  // your config
-}
+Without a `value`, the component keeps the chosen file itself. With a `name`, it sends it with its form. A Server Component can use it without any state:
 
-export default nextConfig
+```jsx
+<form action={save}>
+  <MuiFileInput name="file" />
+</form>
 ```
-
-## Congratulations!
-
-That's all, now let's deep dive into the [props](/docs/api-reference).

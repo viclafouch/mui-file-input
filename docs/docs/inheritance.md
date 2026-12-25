@@ -4,15 +4,13 @@ sidebar_position: 4
 
 # TextField inheritance
 
-While not explicitly documented, the props of the MUI **[TextField](https://mui.com/material-ui/api/text-field/)** component are also available on the **MuiFileInput** component.
-
-See: https://mui.com/material-ui/api/text-field/
+`MuiFileInput` also accepts the props of the MUI [TextField](https://mui.com/material-ui/api/text-field/), except `multiline`, `select`, `type`, `inputProps` and `InputProps`. For the last two, use [`slotProps`](/docs/css/#slotprops).
 
 ### Example
 
 ```jsx
 import AttachFileIcon from '@mui/icons-material/AttachFile'
-// ...
+import InputAdornment from '@mui/material/InputAdornment'
 
 <MuiFileInput
   size="small"
@@ -23,7 +21,11 @@ import AttachFileIcon from '@mui/icons-material/AttachFile'
       accept: 'video/*'
     },
     input: {
-      startAdornment: <AttachFileIcon />
+      startAdornment: (
+        <InputAdornment position="start">
+          <AttachFileIcon />
+        </InputAdornment>
+      )
     }
   }}
 />

@@ -7,12 +7,7 @@ export default {
   tagline: 'A file input designed for the React library MUI',
   url: 'https://viclafouch.github.io',
   baseUrl: '/mui-file-input/',
-  onBrokenLinks: 'throw',
-  markdown: {
-    hooks: {
-      onBrokenMarkdownLinks: 'warn'
-    }
-  },
+  future: { v4: true },
   favicon: 'img/favicon.ico',
   organizationName: 'viclafouch',
   projectName: 'mui-file-input',
@@ -39,9 +34,7 @@ export default {
 
   themeConfig: {
     colorMode: {
-      defaultMode: 'dark',
-      disableSwitch: false,
-      respectPrefersColorScheme: false
+      defaultMode: 'dark'
     },
     navbar: {
       title: 'MUI file input',
