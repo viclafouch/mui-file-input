@@ -36,26 +36,42 @@ const MyComponent = () => {
 }
 ```
 
-## Next.js integration
+## Next.js and TanStack Start
 
-The components carry `'use client'`: import them from a Server Component or a Client Component, with nothing to configure.
+The components render on the server and carry `'use client'`: import them from a Server Component or a Client Component, with nothing to transpile.
+
+In the App Router, MUI needs [its cache provider](https://mui.com/material-ui/integrations/nextjs/) in the root layout. Without it, React reports a hydration error, for any MUI component.
 
 ## [Documentation](https://viclafouch.github.io/mui-file-input/)
 
 ## Migrate from v9 to v10
 
+### Renamed
+
+The component now follows the conventions of MUI: see [Customization](https://viclafouch.github.io/mui-file-input/docs/css/).
+
+| Before | Now |
+| --- | --- |
+| `clearIconButtonProps` | `slotProps.clearButton` |
+| `clearIconButtonProps.children` | `slots.clearIcon` |
+| `slotProps.input.startAdornment: <Icon />` | the same icon inside an `<InputAdornment position="start">`, as in a `TextField` |
+| `.MuiFileInput-TextField` | `.MuiFileInput-root` |
+| `.MuiFileInput-Typography-size-text` | `.MuiFileInput-sizeText` |
+| `.MuiFileInput-ClearIconButton` | `.MuiFileInput-clearButton` |
+
+### Changed
+
 - MUI 9 and React 19 are required. With MUI 7 or React 18, stay on v9.
+- The clear button shows an icon by default.
+- Without a `value`, the component keeps its own. Start a controlled value at `null`, never at `undefined`.
+- The code is compiled by the [React Compiler](https://react.dev/reference/react-compiler/compiling-libraries). Give a new array when `value` changes: an array changed in place is not seen.
 - The supported browsers are [those of MUI 9](https://mui.com/material-ui/getting-started/supported-platforms/): Chrome 117, Edge 121, Firefox 121 and Safari 17.
-- The components carry `'use client'`: `transpilePackages` is no longer needed in Next.js.
-- `slotProps` also takes functions, and your handlers run beside those of the component instead of replacing them.
-- The theme customizes the component through `components.MuiFileInput`: `defaultProps`, `styleOverrides` and `variants`.
+- `transpilePackages` is no longer needed in Next.js.
 - The text lines up with the one of a `TextField`, in the three variants. Remove any padding that your styles add to make up for it.
-- The clear button shows an icon by default. `clearIconButtonProps.children` still replaces it, and `clearIconButtonProps.onClick` now runs after the file is cleared instead of replacing the clearing.
 - The label stays above the text as soon as there is a file or a placeholder.
 - The published file is now `dist/index.js`. An import of `mui-file-input` stays the same. An import of `mui-file-input/dist/mui-file-input.es.js` must become `mui-file-input`.
 - `package.json` has no `main` field anymore, only `exports`. A tool that does not read `exports`, such as webpack 4, no longer finds the package.
 - `pretty-bytes` is gone: the package has no dependency. A size of `999 999` bytes now reads `1 MB` instead of `1000 kB`.
-- The published file is no longer minified: the bundler of your app does it.
 - The package declares `sideEffects: false`, so a bundler drops what your app does not use.
 
 ## Changelog

@@ -6,7 +6,7 @@ function roundSize(size: number): number {
   return Number(size.toPrecision(SIGNIFICANT_DIGITS))
 }
 
-export function formatFileSize(bytes: number): string {
+function formatFileSize(bytes: number): string {
   let unitIndex = 0
   let size = bytes
 
@@ -24,7 +24,9 @@ export function getFiles(value: File | File[] | null | undefined): File[] {
   })
 }
 
-export function getTotalFilesSize(files: readonly File[]): number {
+type SizedFile = Pick<File, 'size'>
+
+function getTotalFilesSize(files: readonly SizedFile[]): number {
   return files.reduce((total, file) => {
     return total + file.size
   }, 0)
@@ -35,7 +37,7 @@ export type FileName = {
   extension: string
 }
 
-export function splitFileName(name: string): FileName {
+function splitFileName(name: string): FileName {
   const lastDotIndex = name.lastIndexOf('.')
 
   return lastDotIndex === -1
@@ -44,4 +46,33 @@ export function splitFileName(name: string): FileName {
         basename: name.slice(0, lastDotIndex),
         extension: name.slice(lastDotIndex)
       }
+}
+
+export function getDisplayedSize(files: readonly SizedFile[]): string {
+  return files.length > 0 ? formatFileSize(getTotalFilesSize(files)) : ''
+}
+
+type GetDisplayedTextParams = {
+  files: readonly File[]
+  placeholder: string
+  customText: string | undefined
+}
+
+export function getDisplayedText({
+  files,
+  placeholder,
+  customText
+}: GetDisplayedTextParams): string | FileName {
+  const [firstFile, ...otherFiles] = files
+
+  if (!firstFile) {
+    return placeholder
+  }
+
+  const defaultText =
+    otherFiles.length > 0
+      ? `${files.length} files`
+      : splitFileName(firstFile.name)
+
+  return customText ?? defaultText
 }

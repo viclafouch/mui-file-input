@@ -5,7 +5,7 @@ import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import TextField from '@mui/material/TextField'
-import { MuiFileInput } from './index'
+import { fileInputClasses, MuiFileInput } from './index'
 
 const PHOTO_SIZE = 1500
 const LONG_NAME = 'long-name-long-name-long-name-long-name'
@@ -189,6 +189,60 @@ describe('components/MuiFileInput', () => {
     await expect.element(getInput()).toHaveAttribute('accept', '.xlsx')
     expect(document.querySelector('.from-consumer')).not.toBeNull()
     expect(inputRef).toHaveBeenCalledWith(getInput().element())
+  })
+
+  it('should keep its own file and send it with the form', async () => {
+    await render(
+      <form>
+        <MuiFileInput label="Upload" name="file" />
+      </form>
+    )
+    await userEvent.upload(getInput(), notes)
+
+    await expect.element(page.getByText('README')).toBeVisible()
+
+    const [form] = document.forms
+
+    expect(new FormData(form).get('file')).toMatchObject({
+      name: 'README'
+    })
+
+    form?.reset()
+
+    await expect.element(page.getByText('README')).not.toBeInTheDocument()
+  })
+
+  it('should customize its slots', async () => {
+    const handleClick = vi.fn(() => {})
+    await render(
+      <MuiFileInput
+        label="Upload"
+        value={notes}
+        slots={{
+          clearIcon: () => {
+            return <span>x</span>
+          }
+        }}
+        slotProps={{
+          clearButton: ({ files }) => {
+            return {
+              'aria-label': `Remove ${files.length}`,
+              onClick: handleClick
+            }
+          },
+          sizeText: { className: 'my-size' }
+        }}
+      />
+    )
+    const button = page.getByRole('button', { name: 'Remove 1' })
+    await button.click()
+
+    await expect.element(button).toHaveTextContent('x')
+    await expect.element(button).toHaveClass(fileInputClasses.clearButton)
+    expect(handleClick).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('.my-size')).toHaveClass(
+      fileInputClasses.sizeText
+    )
   })
 
   it('should read its default props from the theme', async () => {

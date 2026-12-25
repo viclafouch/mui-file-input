@@ -2,40 +2,63 @@
 sidebar_position: 5
 ---
 
-# CSS
+# Customization
 
-Like any component, if you want to override a component's styles using custom classes, you can use the `className` prop.
+`MuiFileInput` follows the conventions of [the MUI components](https://mui.com/material-ui/customization/overriding-component-structure/): the same `slots`, `slotProps`, `classes`, `sx` and theme keys.
+
+## Slots
+
+| Slot | Element | `slotProps` | `slots` | Class | Theme |
+| --- | --- | --- | --- | --- | --- |
+| `root` | The root element, a [TextField](https://mui.com/material-ui/api/text-field/) | | | `.MuiFileInput-root` | yes |
+| `sizeText` | The [Typography](https://mui.com/material-ui/api/typography/) of the size | yes |  | `.MuiFileInput-sizeText` | yes |
+| `clearButton` | The [IconButton](https://mui.com/material-ui/api/icon-button/) that removes the files | yes |  | `.MuiFileInput-clearButton` | yes |
+| `clearIcon` | The icon of that button |  | yes |  |  |
+| `placeholder` | The placeholder |  |  | `.MuiFileInput-placeholder` |  |
+
+The slots of the [TextField](https://mui.com/material-ui/api/text-field/#slots) itself work too: `input`, `inputLabel` and `formHelperText`, and `htmlInput` for `slotProps` alone.
+
+## `slotProps`
+
+The props of a slot, as an object or as a function. The function receives the `ownerState`: the props of the component and its state. Here, it also holds the chosen `files`.
 
 ```jsx
-<MuiFileInput className="my-class-name" />
+import DeleteIcon from '@mui/icons-material/Delete'
+
+<MuiFileInput
+  slots={{ clearIcon: DeleteIcon }}
+  slotProps={{
+    clearButton: ({ files }) => ({
+      title: 'Supprimer',
+      'aria-label': `Supprimer ${files.length} fichier(s)`
+    })
+  }}
+/>
 ```
 
-Then, you can use the different global class names (see below) to target an element of `MuiFileInput`.
+## `slots`
 
-| 	Global class                            | Description                                                                                                                   |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `.MuiFileInput-TextField`                        | 	Styles applied to the root element.                                                                                                                   |
-| `.MuiFileInput-Typography-size-text`                        | 	Styles applied to the size [Typography](https://mui.com/material-ui/api/typography/).                                                                                                                |
-| `.MuiFileInput-ClearIconButton`                        | 	Styles applied to the clear [IconButton](https://mui.com/material-ui/api/icon-button/) component.                                                                                                       |
-| `.MuiFileInput-placeholder`                        | 	Styles applied to the placeholder.                                                                                                                   |
+A component that replaces the one of a slot. It receives the props of the slot and its `ownerState`, except for an icon, which receives the props of an [SvgIcon](https://mui.com/material-ui/api/svg-icon/).
 
-For example: target the `.MuiFileInput-Typography-size-text` global class name to customize the size text.
+## Classes
 
-## Example with styled-components / emotion
+Target a class name, or take it from the exported `fileInputClasses`:
 
 ```jsx
-import { styled } from 'styled-components' // or emotion
-import { MuiFileInput } from 'mui-file-input'
+import { styled } from '@mui/material/styles'
+import { MuiFileInput, fileInputClasses } from 'mui-file-input'
 
-const MuiFileInputStyled = styled(MuiFileInput)`
-  & input + span {
-    color: red;
+const StyledMuiFileInput = styled(MuiFileInput)({
+  [`& .${fileInputClasses.sizeText}`]: {
+    opacity: 0.8
   }
-`
+})
+```
 
-function MyComponent() {
-  return <MuiFileInputStyled />
-}
+To add your own classes to the slots, with Tailwind CSS for example, use the `classes` prop:
+
+```jsx
+<MuiFileInput classes={{ root: 'my-root', sizeText: 'my-class' }} />
 ```
 
 ## Theme
@@ -50,8 +73,10 @@ const theme = createTheme({
     MuiFileInput: {
       defaultProps: { placeholder: 'Choose a file' },
       styleOverrides: {
-        root: { minWidth: 300 }
-      }
+        root: { maxWidth: 400 },
+        sizeText: { fontWeight: 700 }
+      },
+      variants: [{ props: { multiple: true }, style: { minWidth: 300 } }]
     }
   }
 })
@@ -65,7 +90,7 @@ import type { MuiFileInputProps } from 'mui-file-input'
 
 declare module '@mui/material/styles' {
   interface ComponentNameToClassKey {
-    MuiFileInput: 'root'
+    MuiFileInput: 'root' | 'sizeText' | 'clearButton'
   }
 
   interface ComponentsPropsList {
@@ -75,7 +100,7 @@ declare module '@mui/material/styles' {
   interface Components {
     MuiFileInput?: {
       defaultProps?: ComponentsPropsList['MuiFileInput']
-      styleOverrides?: ComponentsOverrides<Theme>['MuiFileInput']
+      styleOverrides?: ComponentsOverrides<Omit<Theme, 'components'>>['MuiFileInput']
       variants?: ComponentsVariants['MuiFileInput']
     }
   }

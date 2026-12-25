@@ -15,7 +15,7 @@ import { Controller, useForm } from 'react-hook-form'
 const App = () => {
   const { control, handleSubmit } = useForm({
     defaultValues: {
-      file: undefined
+      file: null
     }
   })
 

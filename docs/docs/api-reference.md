@@ -10,7 +10,7 @@ This article discusses the API and props of **MuiFileInput**. Props are defined 
 
 - Type: `File` | `null` | `undefined`
 - or if `multiple` is present: `File[]` | `undefined`
-- Default: `undefined`
+- Default: `undefined`: the component keeps the files itself
 
 ### Example
 
@@ -99,21 +99,6 @@ Customize the render text inside the size Typography.
 <MuiFileInput getSizeText={(value) => 'Very big'} />
 ```
 
-## `clearIconButtonProps`
+## `slots`, `slotProps`, `classes`
 
-- Type: `IconButtonProps`
-- Default: `{}`
-
-Props of the clear [IconButton](https://mui.com/material-ui/api/icon-button/), to translate its name or to replace its icon.
-
-```tsx
-import DeleteIcon from '@mui/icons-material/Delete'
-
-<MuiFileInput
-  clearIconButtonProps={{
-    title: 'Remove',
-    'aria-label': 'Remove',
-    children: <DeleteIcon fontSize="small" />
-  }}
-/>
-```
+See [Customization](/docs/css/).

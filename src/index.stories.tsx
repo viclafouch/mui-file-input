@@ -1,5 +1,6 @@
 import React from 'react'
 import AttachFileIcon from '@mui/icons-material/AttachFile'
+import InputAdornment from '@mui/material/InputAdornment'
 import preview from '@storybook-config/preview'
 import { MuiFileInput } from './index'
 
@@ -31,7 +32,15 @@ const MultipleFilesInput = () => {
       placeholder="Choose your files"
       value={files}
       onChange={setFiles}
-      slotProps={{ input: { startAdornment: <AttachFileIcon /> } }}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <AttachFileIcon />
+            </InputAdornment>
+          )
+        }
+      }}
     />
   )
 }

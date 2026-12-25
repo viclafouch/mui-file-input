@@ -11,11 +11,13 @@ import {
 type FileControlProps = React.ComponentProps<'input'> & {
   text: string | FileName
   isPlaceholder: boolean
+  placeholderClassName: string
 }
 
 export const FileControl = ({
   text,
   isPlaceholder,
+  placeholderClassName,
   placeholder,
   className,
   style,
@@ -30,7 +32,7 @@ export const FileControl = ({
       <NativeInput title={displayedText} {...restInputProps} />
       <Text>
         {isPlaceholder ? (
-          <Placeholder className="MuiFileInput-placeholder">
+          <Placeholder className={placeholderClassName}>
             {displayedText}
           </Placeholder>
         ) : (

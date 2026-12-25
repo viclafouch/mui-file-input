@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatFileSize } from './file'
+import { getDisplayedSize } from './file'
 
 describe('helpers/file', () => {
   it.each([
@@ -10,6 +10,6 @@ describe('helpers/file', () => {
     { bytes: 999_999, size: '1 MB' },
     { bytes: 1_500_000_000, size: '1.5 GB' }
   ])('should format $bytes bytes as $size', ({ bytes, size }) => {
-    expect(formatFileSize(bytes)).toBe(size)
+    expect(getDisplayedSize([{ size: bytes }])).toBe(size)
   })
 })

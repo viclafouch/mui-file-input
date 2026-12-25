@@ -23,7 +23,11 @@ import AttachFileIcon from '@mui/icons-material/AttachFile'
       accept: 'video/*'
     },
     input: {
-      startAdornment: <AttachFileIcon />
+      startAdornment: (
+        <InputAdornment position="start">
+          <AttachFileIcon />
+        </InputAdornment>
+      )
     }
   }}
 />

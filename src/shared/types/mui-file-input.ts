@@ -1,34 +1,55 @@
+import type React from 'react'
 import type { IconButtonProps } from '@mui/material/IconButton'
-import type { TextFieldProps as MuiTextFieldProps } from '@mui/material/TextField'
+import type { SvgIconProps } from '@mui/material/SvgIcon'
+import type { TextFieldProps } from '@mui/material/TextField'
+import type { TypographyProps } from '@mui/material/Typography'
+import type { MuiFileInputClasses } from '@shared/constants/classes'
+import type { SlotPropsOf } from '@shared/helpers/slots'
 
-type TextFieldProps = Omit<
-  MuiTextFieldProps,
-  | 'onChange'
-  | 'select'
-  | 'type'
-  | 'multiline'
+type BaseTextFieldProps = Omit<
+  TextFieldProps,
+  | 'classes'
   | 'defaultValue'
   | 'inputProps'
   | 'InputProps'
+  | 'multiline'
+  | 'onChange'
+  | 'select'
+  | 'slotProps'
+  | 'slots'
+  | 'type'
+  | 'value'
 >
 
-type MultipleOrSingleFile =
-  | {
-      value?: File | null
-      getInputText?: (files: File | null) => string
-      getSizeText?: (files: File | null) => string
-      onChange?: (value: File | null) => void
-      multiple?: false | undefined
-    }
-  | {
-      value?: File[]
-      getInputText?: (files: File[]) => string
-      getSizeText?: (files: File[]) => string
-      onChange?: (value: File[]) => void
-      multiple: true
-    }
+type SingleFileProps = {
+  multiple?: false
+  value?: File | null
+  onChange?: (value: File | null) => void
+  getInputText?: (value: File | null) => string
+  getSizeText?: (value: File | null) => string
+}
 
-export type MuiFileInputProps = TextFieldProps & {
-  hideSizeText?: boolean
-  clearIconButtonProps?: IconButtonProps
-} & MultipleOrSingleFile
+type MultipleFilesProps = {
+  multiple: true
+  value?: File[]
+  onChange?: (value: File[]) => void
+  getInputText?: (value: File[]) => string
+  getSizeText?: (value: File[]) => string
+}
+
+export type MuiFileInputProps = BaseTextFieldProps &
+  (SingleFileProps | MultipleFilesProps) & {
+    hideSizeText?: boolean
+    classes?: Partial<MuiFileInputClasses>
+    slots?: Omit<NonNullable<TextFieldProps['slots']>, 'htmlInput'> & {
+      clearIcon?: React.ElementType<SvgIconProps>
+    }
+    slotProps?: TextFieldProps['slotProps'] & {
+      sizeText?: SlotPropsOf<TypographyProps, MuiFileInputOwnerState>
+      clearButton?: SlotPropsOf<IconButtonProps, MuiFileInputOwnerState>
+    }
+  }
+
+export type MuiFileInputOwnerState = MuiFileInputProps & {
+  files: File[]
+}
