@@ -173,7 +173,7 @@ describe('components/MuiFileInput', () => {
     await expect
       .element(page.getByText('README', { exact: true }))
       .toBeVisible()
-    expect(page.getByText('.', { exact: true }).elements()).toHaveLength(0)
+    expect(page.getByText('.', { exact: true })).toHaveLength(0)
   })
 
   it('should keep the extension of a long file name visible', async () => {
